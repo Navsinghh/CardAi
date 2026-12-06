@@ -1,0 +1,12 @@
+# Frontend on its own:  docker compose up --build   (http://localhost:8080; expects the backend on host port 8000)
+services:
+  frontend:
+    build: .
+    restart: unless-stopped
+    environment:
+      # Where nginx forwards /api. The root compose sets http://backend:8000.
+      BACKEND_URL: ${BACKEND_URL:-http://host.docker.internal:8000}
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

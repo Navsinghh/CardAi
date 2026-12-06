@@ -1,0 +1,12 @@
+# The full app: Langfuse + backend + frontend.
+#   ./langfuse/gen-env.sh            (once: Langfuse secrets, and its API keys into backend/.env)
+#   docker compose up --build
+# Chat UI http://localhost:8080 · API http://localhost:8000/docs · Langfuse http://localhost:3000
+name: bnagent
+
+include:
+  - langfuse/docker-compose.yml
+  - path: backend/docker-compose.yml
+    env_file: stack.env
+  - path: frontend/docker-compose.yml
+    env_file: stack.env

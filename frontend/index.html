@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">card assistant</span>
+      <span class="brand-tag">grounded agent demo · BusinessNext ISE assessment</span>
+    </div>
+    <div class="controls">
+      <label class="field">
+        <span>Customer</span>
+        <select id="customer">
+          <option value="CUST-2000">CUST-2000 · Priya Kapoor · Signature</option>
+          <option value="CUST-2001">CUST-2001 · Ishaan Chatterjee · Signature</option>
+          <option value="CUST-2002">CUST-2002 · Rajesh Kapoor · Classic</option>
+          <option value="CUST-2003">CUST-2003 · Priya Verma · Signature</option>
+          <option value="CUST-2004">CUST-2004 · Ananya Chatterjee · Classic</option>
+          <option value="CUST-2005">CUST-2005 · Pari Malhotra · Signature</option>
+          <option value="CUST-2006">CUST-2006 · Saanvi Malhotra · Signature</option>
+          <option value="CUST-2007">CUST-2007 · Sai Rao · Signature</option>
+          <option value="CUST-2008">CUST-2008 · Anika Rao · Signature</option>
+          <option value="CUST-2009">CUST-2009 · Diya Menon · Classic</option>
+        </select>
+      </label>
+      <button id="new" class="btn btn-ghost" type="button">New conversation</button>
+    </div>
+  </header>
+
+  <main class="chat">
+    <section id="log" class="log">
+      <div id="empty" class="empty">
+        <h1>How can we help with your card today?</h1>
+        <p>Answers come only from the bank's policies and your account. Watch each step as the agents work.</p>
+        <div class="suggestions">
+          <button class="chip" type="button">My annual fee was charged, I thought it was waived. Can you check?</button>
+          <button class="chip" type="button">I would like a higher credit limit please.</button>
+          <button class="chip" type="button">There's a transaction on my card I don't recognise.</button>
+          <button class="chip" type="button">What is my credit score?</button>
+        </div>
+      </div>
+    </section>
+
+    <form id="form" class="composer">
+      <input id="message" placeholder="Ask about your card..." autocomplete="off" required>
+      <button id="send" class="btn btn-primary">Send</button>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

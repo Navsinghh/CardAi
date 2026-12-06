@@ -1,0 +1,11 @@
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+
+    # The page calls /api/*; nginx forwards it to the backend, so no CORS is needed.
+    location /api/ {
+        proxy_pass ${BACKEND_URL}/;
+        proxy_buffering off;        # pass each streamed event through as soon as it arrives
+        proxy_read_timeout 1800s;   # local models on CPU can take minutes
+    }
+}
